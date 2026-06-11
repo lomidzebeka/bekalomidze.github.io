@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="icon.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Béka Lomidze — PhD Candidate in Economics at Bordeaux School of Economics. Health and environmental economics, equity, responsibility, fairness, and subjective well-being.">
+  <title>Béka Lomidze</title>
+
+  <style>
+    :root {
+      --text: #10233f;
+      --muted: #5e6f86;
+      --link: #0b4f8a;
+      --accent: #0b3d75;
+      --accent-dark: #082b52;
+      --rule: #d8e3f2;
+      --bg: #f5f8fc;
+      --card: #ffffff;
+      --chip: #e7effa;
+      --chip-hover: #cfddf0;
+      --shadow: rgba(11, 31, 58, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    .navbar {
+      background: rgba(245, 248, 252, 0.88);
+      backdrop-filter: saturate(180%) blur(10px);
+      -webkit-backdrop-filter: saturate(180%) blur(10px);
+      border-bottom: 1px solid var(--rule);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    .navbar-top {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.6rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.4rem;
+      cursor: pointer;
+      padding: 0.25rem;
+    }
+
+    main {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 1rem;
+    }
+
+    section { margin-bottom: 3.25rem; }
+
+    h1 {
+      font-size: 1.8rem;
+      margin: 0 0 0.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      margin: 0 0 1.4rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent);
+      display: inline-block;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin: 1.9rem 0 0.7rem;
+    }
+
+    h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 1.4rem 0 0.5rem;
+    }
+
+    p { margin: 0 0 1rem; }
+
+    #home {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      padding: 2.25rem;
+      box-shadow: 0 6px 24px var(--shadow);
+    }
+
+    #home .photo {
+      text-align: center;
+      flex: 0 0 180px;
+    }
+
+    #home .photo img {
+      width: 170px;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      margin: 0 auto 1.1rem;
+      box-shadow: 0 4px 18px rgba(11, 31, 58, 0.18);
+      border: 3px solid var(--card);
+      outline: 2px solid var(--accent);
+    }
+
+    #home .intro { flex: 1 1 360px; }
+
+    .affiliation {
+      color: var(--muted);
+      margin: 0 0 1rem;
+      font-size: 1rem;
+    }
+
+    .cv-link {
+      display: inline-block;
+      margin-bottom: 1.1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: var(--accent);
+      padding: 0.5rem 1.15rem;
+      border-radius: 8px;
+      color: #fff;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .cv-link:hover {
+      background: var(--accent-dark);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .social {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: nowrap;
+    }
+
+    .social a {
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .social a:hover { color: var(--accent); }
+
+    .fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .fields span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--chip);
+      border: 1px solid var(--chip-hover);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+      margin: 0 0 1rem;
+    }
+
+    li { margin-bottom: 0.85rem; }
+
+    .paper-link {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-dark);
+      background: var(--chip);
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      vertical-align: middle;
+      margin-left: 0.35rem;
+      transition: background 0.15s ease;
+    }
+
+    .paper-link:hover {
+      background: var(--chip-hover);
+      text-decoration: none;
+    }
+
+    .abstract { margin-top: 0.5rem; }
+
+    .abstract summary {
+      cursor: pointer;
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-dark);
+      width: fit-content;
+    }
+
+    .abstract summary::-webkit-details-marker { display: none; }
+
+    .abstract summary::before {
+      content: "\25B8";
+      display: inline-block;
+      transition: transform 0.15s ease;
+      font-size: 0.9em;
+    }
+
+    .abstract[open] summary::before { transform: rotate(90deg); }
+    .abstract summary:hover { color: var(--accent); }
+
+    .abstract p {
+      margin: 0.55rem 0 0;
+      padding-left: 0.85rem;
+      border-left: 2px solid var(--chip-hover);
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 68ch;
+    }
+
+    .compact-list li { margin-bottom: 0.45rem; }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    footer {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 768px) {
+      body { font-size: 16px; }
+      .menu-toggle { display: block; }
+      .navbar-top { align-items: center; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 0.9rem;
+        margin-top: 0.9rem;
+      }
+      .nav-links.show { display: flex; }
+      #home {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1.5rem;
+      }
+      #home .photo { flex: none; }
+      #home .intro { text-align: left; }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="navbar-top">
+      <span class="brand">Béka Lomidze</span>
+      <div class="nav-links" id="navLinks">
+        <a href="#home" onclick="scrollToTop(event)">Home</a>
+        <a href="#research" onclick="handleNavClick()">Research</a>
+        <a href="#conferences" onclick="handleNavClick()">Talks</a>
+        <a href="#teaching" onclick="handleNavClick()">Teaching</a>
+        <a href="#contact" onclick="handleNavClick()">Contact</a>
+      </div>
+      <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <section id="home">
+      <div class="photo">
+        <img src="Me.png" alt="Béka Lomidze">
+        <h1>Béka Lomidze</h1>
+        <p class="affiliation">PhD Candidate, Bordeaux School of Economics</p>
+        <a class="cv-link" href="Beka_Lomidze_CV.pdf" target="_blank">Curriculum Vitae</a>
+        <div class="social">
+          <a href="mailto:beka-lomidze@outlook.fr" aria-label="Email"><i class="fas fa-envelope fa-lg"></i></a>
+        </div>
+      </div>
+
+      <div class="intro">
+        <p>Hi there, and welcome to my website!</p>
+        <p>I am a PhD candidate in Health and Environmental Economics at Bordeaux School of Economics (University of Bordeaux). My dissertation, <em>Responsibility, equity and insurance: essays in health and environmental economics</em>, studies social preferences in healthcare financing, distributive justice and equity in health, and subjective well-being in the context of natural disasters.</p>
+        <p>My research interests include theories of justice, equity, social preferences, responsibility, fairness and subjective well-being.</p>
+        <p class="fields">
+          <span>Health Economics</span>
+          <span>Environmental Economics</span>
+          <span>Equity</span>
+          <span>Social Preferences</span>
+          <span>Subjective Well-being</span>
+          <span>Responsibility</span>
+          <span>Fairness</span>
+        </p>
+      </div>
+    </section>
+
+    <section id="research">
+      <h2>Research</h2>
+
+      <h3>Publications &amp; Work in Progress</h3>
+      <ul>
+        <li>
+          <strong>Gone with the wind? Climate shocks, insurance demand and wellbeing</strong>, with Alpaslan Akay, Olivier Bargain and Peter Martinsson. <em>R&amp;R at Journal of Environmental Economics and Management</em>.
+          <span class="paper-link">R&amp;R</span>
+          <details class="abstract">
+            <summary>Abstract</summary>
+            <p>Using a once-in-a-decade storm that affected Sweden, we estimate the impact on insurance take-up and subjective well-being using tailor-made survey data (N=769) combined with remote-sensed damage data. We also explore how the storm affected perceptions about the future and related behavioral mechanisms.</p>
+          </details>
+        </li>
+        <li>
+          <strong>Social preferences in healthcare financing: Evidence from a survey experiment</strong>, with Florence Jusot, Jérôme Wittwer and Clémence Thébaut. <em>In review at Journal of Health Economics</em>.
+          <span class="paper-link">In review</span>
+          <details class="abstract">
+            <summary>Abstract</summary>
+            <p>Using the randomized nature of the second wave of a tailor-made survey experiment (N=4508), we estimate preferences for compensating unequal costs in different contexts. The project gauges the French general population's preferences in terms of equity and distributive justice in the health sector.</p>
+          </details>
+        </li>
+        <li>
+          <strong>Responsibility and Fairness in Health: How Causal Attributions Shape Inequality Aversion</strong>. <em>Job Market Paper, in progress</em>.
+          <span class="paper-link">JMP</span>
+          <details class="abstract" open>
+            <summary>Abstract</summary>
+            <p>Using a survey experiment, I measure the impact of a framing emphasizing personal responsibility on socioeconomic health inequality aversion. I explore heterogeneous effects by gender characteristics and beliefs in the causal origins of inequality, contributing to the literature on the behavioral determinants of such beliefs.</p>
+          </details>
+        </li>
+        <li>
+          <strong>Migrant Integration and Political Context: Quasi-Experimental Evidence from France</strong>, with Mael Astruc–Le Souder. <em>In progress</em>.
+          <details class="abstract">
+            <summary>Abstract</summary>
+            <p>Using data on naturalizations, we disentangle the impact of the rise of the far-right and immigrants' unemployment rate relative to natives on their willingness to integrate, using name changes as a proxy for integration.</p>
+          </details>
+        </li>
+      </ul>
+
+      <h3>Contributions &amp; Research Reports</h3>
+      <ul>
+        <li><strong>Book Chapter on Distributive preferences in life expectancy and income</strong>, SciencesPo Paris – Chaire santé. With Florence Jusot, Jérôme Wittwer, Clémence Thébaut and Lilou Castera. <em>In progress</em>.</li>
+        <li><strong>Evaluation of the regional health project of Île-de-France (2018–2022)</strong>, SciencesPo Paris – Chaire santé, under the scientific supervision of Daniel Benamouzig. <em>2023</em>.</li>
+        <li><strong>Transversal axis: Social and territorial health inequalities (ISTS)</strong>, SciencesPo Paris – Chaire santé. Contributor. <em>2023</em>.</li>
+      </ul>
+
+      <h3>Education &amp; Positions</h3>
+      <ul class="compact-list">
+        <li><strong>2022–July 2026</strong> – PhD in Health &amp; Environmental Economics, Bordeaux School of Economics, Bordeaux.</li>
+        <li><strong>2025–present</strong> – ATER, University of Bordeaux.</li>
+        <li><strong>2022–present</strong> – PhD Student, Bordeaux School of Economics.</li>
+        <li><strong>2021–2022</strong> – Master 2 in Applied Economics, University of Pau, with highest honors.</li>
+        <li><strong>2020–2021</strong> – Master 1 in Applied Economics, University of Pau, with highest honors.</li>
+        <li><strong>2017–2020</strong> – Bachelor in Economics and Management, University of Pau, with honors.</li>
+      </ul>
+    </section>
+
+    <section id="conferences">
+      <h2>Workshops and Conferences</h2>
+      <ul>
+        <li><strong>2026</strong> – ADRES Conference – Paris (France)</li>
+        <li><strong>2026</strong> – AFEPOP Conference – Strasbourg (France)</li>
+        <li><strong>2026</strong> – EEA Congress – Dublin (Ireland)</li>
+        <li><strong>2025</strong> – Canazei Winter School – Canazei (Italy)</li>
+        <li><strong>2025</strong> – Journées de Microéconométrie Appliquées (JMA) – Poitiers (France)</li>
+        <li><strong>2025</strong> – 2nd Welfare &amp; Policy Conference – Bordeaux (France)</li>
+        <li><strong>2025</strong> – BxSE Internal PhD Seminar – Bordeaux (France)</li>
+        <li><strong>2025</strong> – UMR TREE Economics Seminar – Pau (France)</li>
+        <li><strong>2024</strong> – Conference of the French Association of Economics (AFSE) – Bordeaux (France)</li>
+        <li><strong>2024</strong> – 23rd Conference Louis-André Gérard-Varet – Marseille (France)</li>
+        <li><strong>2024</strong> – European Health Economics Association (EUHEA) Conference – Vienna (Austria)</li>
+        <li><strong>2023</strong> – European Health Economics Association (EUHEA) PhD Conference – Bologna (Italy)</li>
+        <li><strong>2023</strong> – Journées des Économistes de la Santé – Bordeaux (France)</li>
+      </ul>
+    </section>
+
+    <section id="teaching">
+      <h2>Teaching</h2>
+      <ul>
+        <li><strong>Econometrics of Causality</strong> – Master 1, University of Bordeaux, 60 hours, 2025–2026. Practical teaching with Excel and XLSTAT on randomized controlled trials, difference-in-differences and regression discontinuity design.</li>
+        <li><strong>Introduction to Macroeconomics</strong> – AES Bachelor degree, University of Bordeaux, 27 hours, 2025. Introductory course covering macroeconomic basics, growth-rate calculations, GDP components and modelization.</li>
+        <li><strong>Methodology of University Work</strong> – AES Bachelor degree, University of Bordeaux, 40 hours, 2025. Study methods, organization and transition tools for first-year university students.</li>
+        <li><strong>Student tutor</strong> – University of Pau, 2019–2021. Weekly support in macroeconomics and microeconomics for first-year undergraduates.</li>
+      </ul>
+    </section>
+
+    <section id="service">
+      <h2>Service</h2>
+      <ul>
+        <li><strong>PhD Representative at the Doctoral School</strong>, 2024–2026. Participation in doctoral school meetings and decision-making regarding recruitments and new doctoral-level programs.</li>
+        <li><strong>PhD Students Board Representative</strong>, 2024–2025. Planning and organization of weekly PhD seminars and PhD collective-life events.</li>
+        <li><strong>Local organizer</strong>, 2023–2025. Welfare and Policy Conferences, Journées des Économistes de la Santé, AFSE Conference and EEA Congress.</li>
+      </ul>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <p><strong>Computer skills:</strong> STATA (advanced), R (advanced), Python (advanced), QGIS (intermediate), Excel (intermediate).</p>
+      <p><strong>Languages:</strong> French (native), English (C2 — Cambridge C1 Advanced, score 206/210), Georgian (fluent), Spanish (notions), Russian (notions).</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>
+        <strong>Work address</strong><br>
+        Bordeaux School of Economics (BxSE, University of Bordeaux)<br>
+        Avenue Léon Duguit, Building H2, Office 206<br>
+        33608 Pessac, France
+      </p>
+      <p><strong>Email</strong>: <a href="mailto:beka-lomidze@outlook.fr">beka-lomidze@outlook.fr</a></p>
+      <p><strong>CV</strong>: <a href="Beka_Lomidze_CV.pdf" target="_blank">Download my CV</a></p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Béka Lomidze
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("show");
+    }
+
+    function scrollToTop(event) {
+      event.preventDefault();
+      history.pushState(null, null, '/');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      handleNavClick();
+    }
+
+    function handleNavClick() {
+      if (window.innerWidth <= 768) {
+        document.getElementById("navLinks").classList.remove("show");
+      }
+    }
+
+    document.addEventListener('click', function (e) {
+      const navLinks = document.getElementById("navLinks");
+      const menuButton = document.querySelector(".menu-toggle");
+      if (!navLinks.contains(e.target) && !menuButton.contains(e.target)) {
+        navLinks.classList.remove("show");
+      }
+    });
+  </script>
+</body>
+</html>
